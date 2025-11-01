@@ -1,40 +1,28 @@
 import { Tabs } from 'expo-router';
 import { FontAwesome } from '@expo/vector-icons';
+import { useContext } from 'react';
+import { AuthContext } from '../../context/AuthContext';
+import { TouchableOpacity, Text } from 'react-native';
+import { useRouter } from 'expo-router';
 
 interface TabIconProps {
   color: string;
 }
 
 export default function TabsLayout() {
+  const { signOut } = useContext(AuthContext);
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.replace('/welcome');
+  };
+
   return (
-    <Tabs>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }: TabIconProps) => (
-            <FontAwesome name="home" size={24} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="expenses"
-        options={{
-          title: 'Expenses',
-          tabBarIcon: ({ color }: TabIconProps) => (
-            <FontAwesome name="money" size={24} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="budgets"
-        options={{
-          title: 'Budgets',
-          tabBarIcon: ({ color }: TabIconProps) => (
-            <FontAwesome name="pie-chart" size={24} color={color} />
-          ),
-        }}
-      />
+    <Tabs
+      screenOptions={{
+      }}
+    >
     </Tabs>
   );
 }

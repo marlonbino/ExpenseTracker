@@ -22,6 +22,11 @@ export default function HomeScreen() {
         <Text style={styles.sectionTitle}>Recent Expenses</Text>
         <RecentExpenses />
       </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Income Overview</Text>
+        <Text style={styles.sectionContent}>[Summary of recent income will go here]</Text>
+      </View>
     </ScrollView>
   );
 }
@@ -43,5 +48,9 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     marginBottom: 15,
+  },
+  sectionContent: {
+    fontSize: 16,
+    color: '#666',
   },
 });

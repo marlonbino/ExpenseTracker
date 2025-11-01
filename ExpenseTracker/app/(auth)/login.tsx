@@ -1,10 +1,22 @@
-import { useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
-import { Link } from 'expo-router';
+import { useState, useContext } from 'react';
+import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
+import { Link, useRouter } from 'expo-router';
+import { AuthContext } from '../../context/AuthContext';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const { signIn } = useContext(AuthContext);
+  const router = useRouter();
+
+  const handleLogin = async () => {
+    try {
+      await signIn(email, password);
+      router.replace('/'); // Redirect to main app
+    } catch (error) {
+      Alert.alert('Login Failed', error.message || 'Invalid credentials');
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -23,7 +35,7 @@ export default function LoginScreen() {
         onChangeText={setPassword}
         secureTextEntry
       />
-      <Button title="Login" onPress={() => {}} />
+      <Button title="Login" onPress={handleLogin} />
       <Link href="/(auth)/register" style={styles.link}>
         Don't have an account? Register
       </Link>

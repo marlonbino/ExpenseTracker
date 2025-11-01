@@ -1,11 +1,27 @@
-import { useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
-import { Link } from 'expo-router';
+import { useState, useContext } from 'react';
+import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
+import { Link, useRouter } from 'expo-router';
+import { AuthContext } from '../../context/AuthContext';
 
 export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const { signUp } = useContext(AuthContext);
+  const router = useRouter();
+
+  const handleRegister = async () => {
+    if (password !== confirmPassword) {
+      Alert.alert('Registration Failed', 'Passwords do not match');
+      return;
+    }
+    try {
+      await signUp({ email, password });
+      router.replace('/'); // Redirect to main app
+    } catch (error) {
+      Alert.alert('Registration Failed', error.message || 'Something went wrong');
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -31,7 +47,7 @@ export default function RegisterScreen() {
         onChangeText={setConfirmPassword}
         secureTextEntry
       />
-      <Button title="Register" onPress={() => {}} />
+      <Button title="Register" onPress={handleRegister} />
       <Link href="/auth/login" style={styles.link}>
         Already have an account? Login
       </Link>
